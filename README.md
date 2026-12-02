@@ -125,5 +125,5 @@ Edit `lib/data/mock/exercise_data.dart` and add `gifUrl: 'https://.../push_up.gi
 ```bash
 flutter analyze
 flutter test
-flutter run --profile   # check jank in DevTools
+flutter run --profile  
 ```
