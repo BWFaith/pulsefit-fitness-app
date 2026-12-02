@@ -130,7 +130,7 @@ class HealthSyncScreen extends ConsumerWidget {
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  mainAxisExtent: 132,
+                  mainAxisExtent: 156,
                 ),
                 delegate: SliverChildListDelegate([
                   StatTile(

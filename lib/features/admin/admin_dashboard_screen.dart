@@ -62,7 +62,7 @@ class AdminDashboardScreen extends ConsumerWidget {
                 crossAxisCount: cols,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                mainAxisExtent: 132,
+                mainAxisExtent: 156,
               ),
               delegate: SliverChildListDelegate([
                 StaggeredReveal(

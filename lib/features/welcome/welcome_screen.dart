@@ -87,7 +87,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     final theme = Theme.of(context);
     final p = context.palette;
     final width = MediaQuery.sizeOf(context).width;
-    final cols = Responsive.columns(width - 40, minTile: 220, max: 3);
+    // final cols = Responsive.columns(width - 40, minTile: 220, max: 3);
 
     return Scaffold(
       body: Stack(
@@ -134,12 +134,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 28),
-                          ScrollReveal(
-                            delay: const Duration(milliseconds: 360),
+                          const ScrollReveal(
+                            delay: Duration(milliseconds: 360),
                             child: Wrap(
                               spacing: 10,
                               runSpacing: 10,
-                              children: const [
+                              children: [
                                 _Badge(
                                     icon: Icons.bolt_rounded,
                                     label: 'Quick workouts'),
@@ -168,11 +168,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
               SliverResponsive(
                 sliver: SliverGrid(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: cols == 1 ? 1 : 2,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
                     mainAxisSpacing: 14,
                     crossAxisSpacing: 14,
-                    mainAxisExtent: cols == 1 ? 124 : 178,
+                    mainAxisExtent: 200,
                   ),
                   delegate: SliverChildBuilderDelegate(
                     (context, i) {

@@ -29,6 +29,7 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final shape = BorderRadius.circular(radius);
+
     Widget content = Ink(
       decoration: BoxDecoration(
         color: gradient == null ? (color ?? p.card) : null,
@@ -38,7 +39,8 @@ class AppCard extends StatelessWidget {
             ? Border.all(color: borderColor ?? p.border)
             : null,
         boxShadow: [
-          BoxShadow(color: p.shadow, blurRadius: 24, offset: const Offset(0, 10)),
+          BoxShadow(
+              color: p.shadow, blurRadius: 24, offset: const Offset(0, 10)),
         ],
       ),
       child: Padding(padding: padding, child: child),
@@ -57,7 +59,8 @@ class AppCard extends StatelessWidget {
     );
 
     if (semanticLabel != null) {
-      content = Semantics(label: semanticLabel, button: onTap != null, child: content);
+      content = Semantics(
+          label: semanticLabel, button: onTap != null, child: content);
     }
     return content;
   }

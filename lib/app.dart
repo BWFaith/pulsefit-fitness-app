@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pulsefit/core/utils/app_scroll_behavior.dart';
 
 import 'core/constants/app_constants.dart';
 import 'core/router/app_router.dart';
@@ -16,6 +17,8 @@ class PulseFitApp extends ConsumerWidget {
     final mode = ref.watch(themeModeProvider);
 
     return MaterialApp.router(
+      scrollBehavior: const AppScrollBehavior(), // <-- add this
+
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       themeMode: mode, // ThemeMode.system by default => follows the phone

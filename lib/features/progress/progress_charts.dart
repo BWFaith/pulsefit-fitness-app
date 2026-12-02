@@ -205,7 +205,8 @@ class ActivityHeatmap extends StatelessWidget {
           children: [
             for (final d in const ['M', 'T', 'W', 'T', 'F', 'S', 'S'])
               Expanded(
-                  child: Center(child: Text(d, style: theme.textTheme.bodySmall))),
+                  child:
+                      Center(child: Text(d, style: theme.textTheme.bodySmall))),
           ],
         ),
         const SizedBox(height: 8),

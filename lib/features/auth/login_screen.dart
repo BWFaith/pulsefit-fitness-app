@@ -84,8 +84,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Password reset email sent (demo).')),
+                      onPressed: () =>
+                          ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                            content: Text('Password reset email sent (demo).')),
                       ),
                       child: const Text('Forgot password?'),
                     ),
@@ -128,14 +130,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ],
               ),
             ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Center(
-          child: Text(
-            'Demo: any email + 6 char password. Use admin@pulsefit.app for the admin panel.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall,
           ),
         ),
       ],

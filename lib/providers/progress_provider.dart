@@ -20,7 +20,9 @@ class ProgressState {
   int get currentStreak {
     final days = workoutDays;
     var cursor = Fmt.dayOnly(DateTime.now());
-    if (!days.contains(cursor)) cursor = cursor.subtract(const Duration(days: 1));
+    if (!days.contains(cursor)) {
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
     var streak = 0;
     while (days.contains(cursor)) {
       streak++;
@@ -62,15 +64,18 @@ class ProgressState {
         () {
           final start = startOfThisWeek.subtract(Duration(days: 7 * w));
           final end = start.add(const Duration(days: 7));
-          return workoutDays.where((d) => !d.isBefore(start) && d.isBefore(end)).length;
+          return workoutDays
+              .where((d) => !d.isBefore(start) && d.isBefore(end))
+              .length;
         }(),
     ];
   }
 
   double? get startWeight => weights.isEmpty ? null : weights.first.kg;
   double? get latestWeight => weights.isEmpty ? null : weights.last.kg;
-  double? get weightChange =>
-      (startWeight == null || latestWeight == null) ? null : latestWeight! - startWeight!;
+  double? get weightChange => (startWeight == null || latestWeight == null)
+      ? null
+      : latestWeight! - startWeight!;
 
   List<Achievement> get achievements => [
         Achievement(
@@ -105,7 +110,8 @@ class ProgressState {
         ),
       ];
 
-  ProgressState copyWith({List<WeightEntry>? weights, List<WorkoutLog>? logs}) =>
+  ProgressState copyWith(
+          {List<WeightEntry>? weights, List<WorkoutLog>? logs}) =>
       ProgressState(weights: weights ?? this.weights, logs: logs ?? this.logs);
 }
 
@@ -122,7 +128,8 @@ class ProgressNotifier extends Notifier<ProgressState> {
       for (var i = 7; i >= 0; i--)
         WeightEntry(
           date: today.subtract(Duration(days: i * 7)),
-          kg: double.parse((base + i * 0.35 - (i.isEven ? 0.1 : 0)).toStringAsFixed(1)),
+          kg: double.parse(
+              (base + i * 0.35 - (i.isEven ? 0.1 : 0)).toStringAsFixed(1)),
         ),
     ];
     const offsets = [1, 2, 4, 5, 6, 8, 9, 11, 12, 15, 16, 19, 20, 23];
@@ -140,11 +147,14 @@ class ProgressNotifier extends Notifier<ProgressState> {
 
   void addWeight(double kg) {
     final today = Fmt.dayOnly(DateTime.now());
-    final next = [...state.weights.where((w) => Fmt.dayOnly(w.date) != today)]
-      ..add(WeightEntry(date: today, kg: kg))
-      ..sort((a, b) => a.date.compareTo(b.date));
+    final next = [
+      ...state.weights.where((w) => Fmt.dayOnly(w.date) != today),
+      WeightEntry(date: today, kg: kg)
+    ]..sort((a, b) => a.date.compareTo(b.date));
     state = state.copyWith(weights: next);
-    ref.read(authProvider.notifier).updateProfile((u) => u.copyWith(weightKg: kg));
+    ref
+        .read(authProvider.notifier)
+        .updateProfile((u) => u.copyWith(weightKg: kg));
   }
 
   void logWorkout(WorkoutLog log) =>

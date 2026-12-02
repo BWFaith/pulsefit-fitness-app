@@ -10,11 +10,13 @@ class Responsive {
   static const double desktopBreakpoint = 1100;
   static const double maxContentWidth = 760;
 
-  static bool isTablet(BuildContext c) => MediaQuery.sizeOf(c).width >= tabletBreakpoint;
+  static bool isTablet(BuildContext c) =>
+      MediaQuery.sizeOf(c).width >= tabletBreakpoint;
   static bool isCompact(BuildContext c) => MediaQuery.sizeOf(c).width < 360;
 
   /// Horizontal page padding that centres content on wide screens.
-  static double sidePadding(double width, {double maxWidth = maxContentWidth}) =>
+  static double sidePadding(double width,
+          {double maxWidth = maxContentWidth}) =>
       math.max(20, (width - maxWidth) / 2);
 
   /// How many columns fit [width] when each tile needs at least [minTile].

@@ -18,7 +18,8 @@ class AnimatedBackdrop extends StatefulWidget {
 class _AnimatedBackdropState extends State<AnimatedBackdrop>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(seconds: 14))..repeat();
+      AnimationController(vsync: this, duration: const Duration(seconds: 14))
+        ..repeat();
 
   @override
   void dispose() {
@@ -38,7 +39,8 @@ class _AnimatedBackdropState extends State<AnimatedBackdrop>
           return LayoutBuilder(builder: (context, box) {
             final w = box.maxWidth;
             final h = box.hasBoundedHeight ? box.maxHeight : 400.0;
-            Widget orb(Color color, double size, double dx, double dy, double phase) {
+            Widget orb(
+                Color color, double size, double dx, double dy, double phase) {
               final x = dx * w + math.sin(t + phase) * w * 0.08;
               final y = dy * h + math.cos(t * 0.8 + phase) * h * 0.06;
               return Positioned(

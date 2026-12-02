@@ -19,9 +19,9 @@ class SplashScreen extends ConsumerStatefulWidget {
 
 class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _intro =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))
-        ..forward();
+  late final AnimationController _intro = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1400))
+    ..forward();
   Timer? _timer;
   bool _minTimeElapsed = false;
 
@@ -75,7 +75,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       Text(AppConstants.appName,
                           style: theme.textTheme.displayMedium),
                       const SizedBox(height: 6),
-                      Text(AppConstants.tagline, style: theme.textTheme.bodyMedium),
+                      Text(AppConstants.tagline,
+                          style: theme.textTheme.bodyMedium),
                       const SizedBox(height: 36),
                       SizedBox(
                         width: 120,

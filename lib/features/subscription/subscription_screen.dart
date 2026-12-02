@@ -227,20 +227,19 @@ class SubscriptionScreen extends ConsumerWidget {
 
               // ---- 4. Free vs premium comparison ---------------------------
               const SliverBox(child: SectionHeader(title: 'Free vs Premium')),
-              SliverBox(
+              const SliverBox(
                 child: ScrollReveal(
                   child: AppCard(
-                    padding: const EdgeInsets.all(8),
+                    padding: EdgeInsets.all(8),
                     child: Column(
                       children: [
-                        const _CompareRow('Feature', 'Free', 'Pro',
-                            header: true),
-                        const _CompareRow('Beginner plans', true, true),
-                        const _CompareRow('Exercise library', true, true),
-                        const _CompareRow('Progress tracking', true, true),
-                        const _CompareRow('AI coach', '3 msgs', 'Unlimited'),
-                        const _CompareRow('Advanced plans', false, true),
-                        const _CompareRow('Health sync', false, true),
+                        _CompareRow('Feature', 'Free', 'Pro', header: true),
+                        _CompareRow('Beginner plans', true, true),
+                        _CompareRow('Exercise library', true, true),
+                        _CompareRow('Progress tracking', true, true),
+                        _CompareRow('AI coach', '3 msgs', 'Unlimited'),
+                        _CompareRow('Advanced plans', false, true),
+                        _CompareRow('Health sync', false, true),
                       ],
                     ),
                   ),

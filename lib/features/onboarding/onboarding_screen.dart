@@ -30,7 +30,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   void _goTo(int step) {
     ref.read(onboardingProvider.notifier).setStep(step);
     _pages.animateToPage(step,
-        duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic);
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic);
   }
 
   Future<void> _next() async {
@@ -69,7 +70,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 children: [
                   IconButton(
                     tooltip: 'Previous question',
-                    onPressed: state.step == 0 ? null : () => _goTo(state.step - 1),
+                    onPressed:
+                        state.step == 0 ? null : () => _goTo(state.step - 1),
                     icon: const Icon(Icons.arrow_back_rounded),
                   ),
                   Expanded(
@@ -103,20 +105,23 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 children: [
                   _StepFrame(
                     title: 'How old are you?',
-                    subtitle: 'Age helps us pick safe intensity and calorie targets.',
+                    subtitle:
+                        'Age helps us pick safe intensity and calorie targets.',
                     why: 'Recovery and heart-rate zones change with age.',
                     child: _NumberPicker(
                       value: state.age.toDouble(),
                       min: 14,
                       max: 80,
                       unit: 'years',
-                      onChanged: (v) =>
-                          ref.read(onboardingProvider.notifier).setAge(v.round()),
+                      onChanged: (v) => ref
+                          .read(onboardingProvider.notifier)
+                          .setAge(v.round()),
                     ),
                   ),
                   _StepFrame(
                     title: 'What is your weight?',
-                    subtitle: 'We use this for calorie burn and to track your progress.',
+                    subtitle:
+                        'We use this for calorie burn and to track your progress.',
                     why: 'You can update it any time from the Progress tab.',
                     child: _NumberPicker(
                       value: state.weightKg,
@@ -131,7 +136,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                   _StepFrame(
                     title: 'How tall are you?',
-                    subtitle: 'Height lets us estimate your BMI and daily energy needs.',
+                    subtitle:
+                        'Height lets us estimate your BMI and daily energy needs.',
                     why: 'Your data stays on your device unless you sync.',
                     child: _NumberPicker(
                       value: state.heightCm,
@@ -156,8 +162,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               title: g.label,
                               description: g.description,
                               selected: state.goal == g,
-                              onTap: () =>
-                                  ref.read(onboardingProvider.notifier).setGoal(g),
+                              onTap: () => ref
+                                  .read(onboardingProvider.notifier)
+                                  .setGoal(g),
                             ),
                           ),
                       ],
@@ -166,7 +173,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   _StepFrame(
                     title: 'Your experience level',
                     subtitle: 'Be honest - we will adapt as you improve.',
-                    why: 'Beginner plans focus on form, advanced plans on intensity.',
+                    why:
+                        'Beginner plans focus on form, advanced plans on intensity.',
                     child: Column(
                       children: [
                         for (final l in ExperienceLevel.values)
@@ -177,8 +185,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               title: l.label,
                               description: l.description,
                               selected: state.level == l,
-                              onTap: () =>
-                                  ref.read(onboardingProvider.notifier).setLevel(l),
+                              onTap: () => ref
+                                  .read(onboardingProvider.notifier)
+                                  .setLevel(l),
                             ),
                           ),
                         const SizedBox(height: 8),
@@ -193,7 +202,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: EdgeInsets.fromLTRB(pad, 8, pad, 16),
               child: GradientButton(
                 label: last ? 'Build my plan' : 'Continue',
-                icon: last ? Icons.auto_awesome_rounded : Icons.arrow_forward_rounded,
+                icon: last
+                    ? Icons.auto_awesome_rounded
+                    : Icons.arrow_forward_rounded,
                 loading: _saving,
                 onPressed: _next,
               ),
@@ -221,7 +232,8 @@ class _StepFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final pad = Responsive.sidePadding(MediaQuery.sizeOf(context).width, maxWidth: 560);
+    final pad =
+        Responsive.sidePadding(MediaQuery.sizeOf(context).width, maxWidth: 560);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(pad, 28, pad, 24),
       child: Column(
@@ -230,14 +242,16 @@ class _StepFrame extends StatelessWidget {
           Text(title, style: theme.textTheme.displaySmall),
           const SizedBox(height: 8),
           Text(subtitle,
-              style: theme.textTheme.bodyLarge?.copyWith(color: context.palette.muted)),
+              style: theme.textTheme.bodyLarge
+                  ?.copyWith(color: context.palette.muted)),
           const SizedBox(height: 28),
           child,
           const SizedBox(height: 22),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline_rounded, size: 18, color: context.palette.muted),
+              Icon(Icons.info_outline_rounded,
+                  size: 18, color: context.palette.muted),
               const SizedBox(width: 8),
               Expanded(child: Text(why, style: theme.textTheme.bodySmall)),
             ],
@@ -371,7 +385,8 @@ class _OptionCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(icon,
-                    color: selected ? AppColors.onPrimary : context.palette.muted),
+                    color:
+                        selected ? AppColors.onPrimary : context.palette.muted),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -387,7 +402,8 @@ class _OptionCard extends StatelessWidget {
               AnimatedOpacity(
                 duration: const Duration(milliseconds: 200),
                 opacity: selected ? 1 : 0,
-                child: const Icon(Icons.check_circle_rounded, color: AppColors.primary),
+                child: const Icon(Icons.check_circle_rounded,
+                    color: AppColors.primary),
               ),
             ],
           ),
@@ -409,18 +425,21 @@ class _SummaryCard extends StatelessWidget {
       gradient: AppColors.coolGradient,
       child: Row(
         children: [
-          const Icon(Icons.monitor_heart_rounded, color: Colors.white, size: 32),
+          const Icon(Icons.monitor_heart_rounded,
+              color: Colors.white, size: 32),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Your starting point',
-                    style: theme.textTheme.titleMedium?.copyWith(color: Colors.white)),
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(color: Colors.white)),
                 const SizedBox(height: 2),
                 Text(
                   'BMI ${bmi.toStringAsFixed(1)} - ${state.weightKg.toStringAsFixed(1)} kg, ${state.heightCm.round()} cm',
-                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: Colors.white70),
                 ),
               ],
             ),

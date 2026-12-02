@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/utils/responsive.dart';
+
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/gradient_button.dart';
 import '../../core/widgets/scroll_reveal.dart';
@@ -77,7 +77,7 @@ class ProgressScreen extends ConsumerWidget {
                 crossAxisCount: cols,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                mainAxisExtent: 132,
+                mainAxisExtent: 156,
               ),
               delegate: SliverChildListDelegate([
                 StaggeredReveal(
@@ -131,8 +131,7 @@ class ProgressScreen extends ConsumerWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(
-                            '${progress.latestWeight?.toStringAsFixed(1) ?? '--'}',
+                        Text(progress.latestWeight?.toStringAsFixed(1) ?? '--',
                             style: theme.textTheme.displaySmall),
                         const SizedBox(width: 6),
                         Padding(
@@ -252,7 +251,7 @@ class ProgressScreen extends ConsumerWidget {
                     radius: 20,
                     child: Row(
                       children: [
-                        Icon(Icons.check_circle_rounded,
+                        const Icon(Icons.check_circle_rounded,
                             color: AppColors.success),
                         const SizedBox(width: 14),
                         Expanded(
