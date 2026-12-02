@@ -6,24 +6,9 @@ Open the app, see today's workout, follow along with timers, and track how you i
 - **Design:** "Energy orange + success green" system, Barlow Condensed / Barlow type, dark + light themes that follow the phone setting, scroll-reveal animations on every screen, parallax headers, animated rings/charts
 - **Responsive:** phones -> bottom navigation; tablets / landscape -> side navigation rail; content is centred in a max-width column, grids adapt column count, text scaling is clamped (0.9x-1.25x)
 
-> Heads-up: this code was written without a Flutter SDK available to compile it. Run `flutter analyze` and `flutter test` first; if your SDK version flags a deprecation or small API difference, it will be a one-line fix.
-
-## 1. Run it
-
-This zip contains `lib/`, `test/`, `assets/`, `pubspec.yaml`. Generate the native folders once:
-
-```bash
-cd pulsefit
-flutter create --platforms=android,ios --org com.yourcompany --project-name pulsefit .
-flutter pub get
-flutter run
-```
-
-`flutter create .` keeps the existing `lib/` and `pubspec.yaml`. If it overwrites `lib/main.dart` or `pubspec.yaml`, restore them from the zip.
-
 **Demo login:** any valid email + a password of 6+ characters. Use `admin@pulsefit.app` to unlock the **Admin panel** (Profile -> Admin panel). "Continue with Google" signs in a demo user.
 
-## 2. Screens (21)
+## Screens (21)
 
 | # | Screen | Key sections |
 |---|--------|--------------|
@@ -49,7 +34,7 @@ flutter run
 | 20 | Admin dashboard | KPIs, publish toggle, edit, delete |
 | 21 | Admin workout editor | basics, targeting, days, exercises with sets/reps |
 
-## 3. Architecture
+## Architecture
 
 ```
 lib/
@@ -72,7 +57,7 @@ lib/
 
 Rules: screens never talk to repositories directly - they read providers. Repositories are behind interfaces registered in `providers/core_providers.dart`, so going to production means swapping one line per service.
 
-## 4. What is real vs mocked in this MVP
+## What is real vs mocked in this MVP
 
 | Feature | MVP state | To go to production |
 |---------|-----------|--------------------|
@@ -88,7 +73,7 @@ Rules: screens never talk to repositories directly - they read providers. Reposi
 | AI coach | Local rule-based replies | See section 5 |
 | Exercise GIFs | Animated placeholder | Set `gifUrl` on exercises (asset path or URL) |
 
-## 5. Wiring the real services
+## Wiring the real services
 
 **Auth (Firebase):** `flutterfire configure`, add `firebase_core`, `firebase_auth`, `google_sign_in`. Create `FirebaseAuthRepository implements AuthRepository` and return it from `authRepositoryProvider`.
 
@@ -104,15 +89,15 @@ Rules: screens never talk to repositories directly - they read providers. Reposi
 
 **Admin:** the UI gate (`isAdmin`) is for convenience only. Enforce admin writes with Firestore security rules or backend role checks.
 
-## 6. Exercise GIFs
+## Exercise GIFs
 
 Edit `lib/data/mock/exercise_data.dart` and add `gifUrl: 'https://.../push_up.gif'` or bundle files in `assets/gifs/` and use `gifUrl: 'assets/gifs/push_up.gif'`. Use licensed media only.
 
-## 7. Fonts
+## Fonts
 
 `google_fonts` downloads Barlow at runtime (internet needed on first launch, then cached). To bundle fonts offline, download them into `assets/fonts/`, declare them in `pubspec.yaml`, and set `GoogleFonts.config.allowRuntimeFetching = false`.
 
-## 8. Accessibility and polish checklist (built in)
+## Accessibility and polish checklist (built in)
 
 - Contrast: dark text on orange buttons (~7:1), muted text meets 4.5:1 in both themes
 - 48dp+ touch targets, visible text labels on form fields, semantic labels on icon-only buttons and charts
@@ -120,10 +105,3 @@ Edit `lib/data/mock/exercise_data.dart` and add `gifUrl: 'https://.../push_up.gi
 - Text scale clamped so layouts never break; no horizontal overflow on small phones
 - Dark and light themes follow the system by default; users can override in Profile
 
-## 9. Commands
-
-```bash
-flutter analyze
-flutter test
-flutter run --profile  
-```
